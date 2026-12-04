@@ -1,0 +1,11 @@
+<resources>
+    <color name="flow_brand">#2467DE</color>
+    <color name="launch_surface">#F4F5F8</color>
+    <string name="service_description">只在你确认选区后读取该区域的文字。必要时用系统截图对选区进行本地识别。</string>
+    <style name="AppTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:colorAccent">@color/flow_brand</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowBackground">@color/launch_surface</item>
+    </style>
+    <style name="LaunchTheme" parent="AppTheme" />
+</resources>

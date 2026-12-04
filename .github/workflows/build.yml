@@ -1,0 +1,21 @@
+name: Build Android APKs
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: sdkmanager 'platforms;android-36' 'build-tools;35.0.0'
+      - working-directory: android
+        run: chmod +x gradlew && ./gradlew --no-daemon assembleDebug assembleDebugAndroidTest testDebugUnitTest lintDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FlowTranslate-Android-0.4.1
+          path: android/app/build/outputs/apk/debug/*.apk

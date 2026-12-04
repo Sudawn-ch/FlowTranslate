@@ -1,0 +1,7 @@
+<resources>
+    <color name="launch_surface">#101116</color>
+    <style name="AppTheme" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:colorAccent">#8EB6FF</item>
+        <item name="android:windowBackground">@color/launch_surface</item>
+    </style>
+</resources>

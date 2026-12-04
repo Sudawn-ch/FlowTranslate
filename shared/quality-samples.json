@@ -1,0 +1,44 @@
+[
+  {
+    "id":"en-race",
+    "source":"en","target":"zh",
+    "text":"The job may run twice, but it must not publish twice. If a race condition occurs, the second worker should reuse the first result, even when the API has already returned.",
+    "reference":"任务可能运行两次，但最多只能发布一次。若发生竞态条件，即使 API 已经返回，第二个工作进程也应复用第一个进程的结果。",
+    "check":"The negative publishing requirement applies even if the API already returned."
+  },
+  {
+    "id":"zh-branch",
+    "source":"zh","target":"en",
+    "text":"不要因为 GitHub 上的检查变绿就马上合并。尽管这个分支可以构建，如果变更破坏了旧版 SDK，仍应等维护者确认后再合并。",
+    "reference":"Don't merge immediately just because the check on GitHub is green. Although this branch builds, wait for the maintainer to confirm before merging if the change breaks the older SDK.",
+    "check":"Green/builds is insufficient, and waiting is conditional on breaking compatibility."
+  },
+  {
+    "id":"ja-retry",
+    "source":"ja","target":"zh",
+    "text":"エラーが返ってきても、処理が失敗したとは限りません。結果が確認できるまでは、同じ処理をやり直すのではなく、最初の結果を参照してください。",
+    "reference":"即使返回了错误，也不一定代表处理失败。在确认结果之前，请查看第一次处理的结果，避免重复执行同一操作。",
+    "check":"An error does not prove failure, and check the prior result before retrying."
+  },
+  {
+    "id":"ru-timeout",
+    "source":"ru","target":"zh",
+    "text":"Если запрос завершился по тайм-ауту, это ещё не значит, что сервер его не выполнил. Не повторяйте запись, пока не проверите состояние задачи.",
+    "reference":"请求超时并不意味着服务器没有执行请求。请先检查任务状态，再决定是否重复写入。",
+    "check":"A timeout is not proof of nonexecution, and checking comes before retrying."
+  },
+  {
+    "id":"fr-guard",
+    "source":"fr","target":"zh",
+    "text":"Ce n’est pas parce que le test passe que la modification est sûre. À moins que le résultat ne soit reproductible, laissez le pull request ouvert.",
+    "reference":"测试通过并不代表改动就安全。除非结果可以复现，否则请保持合并请求打开。",
+    "check":"A passing test does not establish safety, and reproducing the result is an exception."
+  },
+  {
+    "id":"en-path",
+    "source":"en","target":"zh",
+    "text":"If configFile is missing, inspect src/main.kt first. The SDK falls back to the previous value only when the file is missing, rather than whenever the API rejects a value.",
+    "reference":"如果缺少 configFile，请先检查 src/main.kt。SDK 只有在文件缺失时才回退到旧值，API 拒绝某个值本身不会触发回退。",
+    "check":"The identifiers, path, and exact condition for falling back must survive."
+  }
+]
